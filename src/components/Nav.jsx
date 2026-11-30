@@ -1,5 +1,6 @@
 const Nav = () => {
   return (
+    
     <div className="nav__container">
       <img
         className="logo"
