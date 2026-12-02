@@ -1,4 +1,9 @@
 const Nav = () => {
+
+   function handleSearch() {
+     console.log("clicked");
+   }
+   
   return (
     
     <div className="nav__container">
@@ -11,7 +16,7 @@ const Nav = () => {
         <div className="search__input-wrapper">
           <i className="fa-solid fa-magnifying-glass"></i>
           <input id="movie__search" type="search" />
-          <button className="btn" onClick="handleSearch(event)">
+          <button className="btn" onClick={handleSearch}>
             Search
           </button>
         </div>

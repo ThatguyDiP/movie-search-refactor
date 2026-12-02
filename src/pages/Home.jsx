@@ -1,7 +1,11 @@
-const apiKey = import.meta.env.VITE_OMDB_API_KEY;
-console.log(apiKey);
+const apiKey = import.meta.env.VITE_OMDB_KEY;
+
 
   const Home = () => {
+
+ 
+
+  
   return (
     <main>
       <div class="controls__container">
