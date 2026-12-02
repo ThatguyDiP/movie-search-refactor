@@ -1,11 +1,14 @@
-const Nav = () => {
+const apiKey = import.meta.env.VITE_OMDB_KEY;
 
-   function handleSearch() {
-     console.log("clicked");
-   }
-   
-  return (
+const Nav = () => {
+  function handleSearch() {
+    const typedText = document.querySelector("#movie__search").value;
+    const url = `https://www.omdbapi.com/?apikey=${apiKey}&s=${typedText}`;
+    console.log(typedText,url);
     
+  }
+
+  return (
     <div className="nav__container">
       <img
         className="logo"
