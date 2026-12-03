@@ -5,15 +5,18 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import MovieDetails from './pages/MovieDetails'
 import MovieCard from './components/MovieCard'
+import { useState } from 'react'
+
 
 function App() {
+  const [movies, setMovies] = useState([]);
+  console.log(movies);
   
-
   return (
     <>
     <Layout />
-    <Nav />
-    <Home />
+    <Nav setMovies={setMovies} />
+    <Home movies={movies} />
     <MovieCard />
     <MovieDetails />
     <Footer />
