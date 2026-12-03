@@ -1,20 +1,20 @@
+const Home = ({ movies }) => {
+  const[sort, setSort] = useState("");
+  const[filter, setFilter] = useState("");
 
+  function sortMovies(event) {
+    const sortValue = event.target.value;
 
-  const Home = ({ movies }) => {
+  }
+  function filterMovies(event) {
+    const filterValue = event.target.value;
+  }
 
- function sortMovies(event) {
-   
- }
- function filterMovies(event) {
-   
- }  
-
-  
   return (
     <main>
       <div className="controls__container">
         <select id="sort" onChange={sortMovies} defaultValue="">
-          <option value="" disabled >
+          <option value="" disabled>
             Sort
           </option>
           <option value="A-Z">Alphabetical &uarr;</option>
@@ -23,7 +23,7 @@
           <option value="OLDEST">Release Date &darr;</option>
         </select>
         <select id="filter" onChange={filterMovies} defaultValue="">
-          <option value="" disabled >
+          <option value="" disabled>
             Filter by
           </option>
           <option value="ALL">All</option>
