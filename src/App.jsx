@@ -15,7 +15,7 @@ function App() {
     <>
       <Layout />
       <Nav setMovies={setMovies} />
-      <Home movies={movies} />
+      <Home movies={movies} setMovies={setMovies} />
       <MovieCard />
       <MovieDetails />
       <Footer />

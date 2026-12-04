@@ -1,13 +1,44 @@
-const Home = ({ movies }) => {
-  const[sort, setSort] = useState("");
-  const[filter, setFilter] = useState("");
+import { useState } from "react";
+
+const Home = ({ movies, setMovies }) => {
+  const [sort, setSort] = useState("");
+  const [filter, setFilter] = useState("");
 
   function sortMovies(event) {
     const sortValue = event.target.value;
 
+    if (sortValue === "A-Z") {
+      const sortedMovies = [...movies].sort((a, b) =>
+        a.Title.localeCompare(b.Title),
+      );
+      setMovies(sortedMovies);
+    } else if (sortValue === "Z-A") {
+      const sortedMovies = [...movies].sort((a, b) =>
+        b.Title.localeCompare(a.Title),
+      );
+      setMovies(sortedMovies);
+    } else if (sortValue === "NEWEST") {
+      const sortedMovies = [...movies].sort(
+        (a, b) => Number(b.Year) - Number(a.Year),
+      );
+      setMovies(sortedMovies);
+    } else if (sortValue === "OLDEST") {
+      const sortedMovies = [...movies].sort(
+        (b, a) => Number(b.Year) - Number(a.Year),
+      );
+      setMovies(sortedMovies);
+    } else if (sortValue === "RATING") {
+      const sortedMovies = [...movies].sort(
+        (a, b) => b.imdbRating - a.imdbRating,
+      );
+      setMovies(sortedMovies);
+    }
+
+    console.log(sortValue);
   }
   function filterMovies(event) {
     const filterValue = event.target.value;
+    console.log(filterValue);
   }
 
   return (
