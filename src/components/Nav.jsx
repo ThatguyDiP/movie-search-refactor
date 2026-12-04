@@ -2,13 +2,16 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 const apiKey = import.meta.env.VITE_OMDB_KEY;
 
-const Nav = ({ setMovies }) => {
+const Nav = ({ setMovies,setAllMovies }) => {
   function handleSearch() {
     const typedText = document.querySelector("#movie__search").value;
     const url = `https://www.omdbapi.com/?apikey=${apiKey}&s=${typedText}`;
     fetch(url)
       .then((response) => response.json())
-      .then((data) => setMovies(data.Search));
+      .then((data) => {
+        setMovies(data.Search);
+        setAllMovies(data.Search);
+      });
   }
 
   return (

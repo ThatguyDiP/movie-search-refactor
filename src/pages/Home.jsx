@@ -1,6 +1,6 @@
-import { useState } from "react";
 
-const Home = ({ movies, setMovies }) => {
+
+const Home = ({ movies, setMovies, allMovies }) => {
   const [sort, setSort] = useState("");
   const [filter, setFilter] = useState("");
 
@@ -24,7 +24,7 @@ const Home = ({ movies, setMovies }) => {
       setMovies(sortedMovies);
     } else if (sortValue === "OLDEST") {
       const sortedMovies = [...movies].sort(
-        (b, a) => Number(b.Year) - Number(a.Year),
+        (a, b) => Number(a.Year) - Number(b.Year)
       );
       setMovies(sortedMovies);
     } else if (sortValue === "RATING") {
@@ -34,11 +34,20 @@ const Home = ({ movies, setMovies }) => {
       setMovies(sortedMovies);
     }
 
-    console.log(sortValue);
+  
   }
   function filterMovies(event) {
     const filterValue = event.target.value;
-    console.log(filterValue);
+    if (filterValue === "series") {
+      const filteredMovies = allMovies.filter((m) => m.Type === "series");
+      setMovies(filteredMovies);
+    }else if (filterValue === "movie") {
+      const filteredMovies = allMovies.filter((m) => m.Type === "movie");
+      setMovies(filteredMovies);
+    } else if (filterValue === "ALL") {
+      setMovies(allMovies);
+    }
+  
   }
 
   return (

@@ -9,13 +9,14 @@ import { useState } from "react";
 
 function App() {
   const [movies, setMovies] = useState([]);
-  console.log(movies);
+  const [allMovies, setAllMovies] = useState([]);
+
 
   return (
     <>
       <Layout />
-      <Nav setMovies={setMovies} />
-      <Home movies={movies} setMovies={setMovies} />
+      <Nav setMovies={setMovies} setAllMovies={setAllMovies} />
+      <Home movies={movies} setMovies={setMovies} allMovies={allMovies} />
       <MovieCard />
       <MovieDetails />
       <Footer />
