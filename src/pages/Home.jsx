@@ -1,8 +1,6 @@
-
+import MovieCard from "../components/MovieCard";
 
 const Home = ({ movies, setMovies, allMovies }) => {
-  const [sort, setSort] = useState("");
-  const [filter, setFilter] = useState("");
 
   function sortMovies(event) {
     const sortValue = event.target.value;
@@ -19,19 +17,14 @@ const Home = ({ movies, setMovies, allMovies }) => {
       setMovies(sortedMovies);
     } else if (sortValue === "NEWEST") {
       const sortedMovies = [...movies].sort(
-        (a, b) => Number(b.Year) - Number(a.Year),
+        (a, b) => Number(b.Year.slice(0, 4)) - Number(a.Year.slice(0, 4)),
       );
       setMovies(sortedMovies);
     } else if (sortValue === "OLDEST") {
       const sortedMovies = [...movies].sort(
-        (a, b) => Number(a.Year) - Number(b.Year)
-      );
-      setMovies(sortedMovies);
-    } else if (sortValue === "RATING") {
-      const sortedMovies = [...movies].sort(
-        (a, b) => b.imdbRating - a.imdbRating,
-      );
-      setMovies(sortedMovies);
+        (a, b) => Number(a.Year.slice(0, 4)) - Number(b.Year.slice(0, 4))
+      );   
+      setMovies(sortedMovies);  
     }
 
   
@@ -73,7 +66,7 @@ const Home = ({ movies, setMovies, allMovies }) => {
       </div>
       <div className="results">
         {movies.map((movie) => (
-          <p key={movie.imdbID}>{movie.Title}</p>
+          <MovieCard key={movie.imdbID} movie={movie} />
         ))}
       </div>
     </main>

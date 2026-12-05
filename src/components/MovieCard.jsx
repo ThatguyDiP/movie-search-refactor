@@ -1,8 +1,15 @@
+import { Link } from "react-router-dom";
 
-const MovieCard = () => {
+const MovieCard = ({ movie }) => {
   return (
-    <div>MovieCard</div>
-  )
-}
+    <div className="movie-card">
+      <Link to={"/movie/" + movie.imdbID}>
+        <img src={movie.Poster} alt={movie.Title} className="movie__img" />
+      </Link>
+      <h3>{movie.Title}</h3>
+      <p>Year: {movie.Year}</p>
+    </div>
+  );
+};
 
-export default MovieCard
+export default MovieCard;
