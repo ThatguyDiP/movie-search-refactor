@@ -5,9 +5,9 @@ const MovieCard = ({ movie }) => {
     <div className="movie-card">
       <Link to={"/movie/" + movie.imdbID}>
         <img src={movie.Poster} alt={movie.Title} className="movie__img" />
-      </Link>
       <h3>{movie.Title}</h3>
       <p>Year: {movie.Year}</p>
+      </Link>
     </div>
   );
 };
