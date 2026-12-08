@@ -14,17 +14,18 @@ function App() {
   return (
     <>
       <Layout />
-      <Nav setMovies={setMovies} setAllMovies={setAllMovies} />
+     
       <Routes>
         <Route
           path="/"
           element={
+            <>
+             <Nav setMovies={setMovies} setAllMovies={setAllMovies} />
             <Home movies={movies} setMovies={setMovies} allMovies={allMovies} />
-          }
+          </>}
         />
         <Route path="/movie/:imdbID" element={<MovieDetails />} />
       </Routes>
-
       <Footer />
     </>
   );

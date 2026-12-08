@@ -152,11 +152,13 @@ body {
   animation: loading-slide 1.5s infinite;
 }
 
-
 /*  Movie Details  */
-.movie-details {
-  max-width: 800px;
-  margin-top: 20px;
+
+.movie-details{
+  
+  display: flex;
+  max-width: 1200px;
+  margin: 20px auto;
   padding: 20px;
   border: 2px solid #fcfaf7c0;
   border-radius: 10px;
@@ -164,17 +166,45 @@ body {
   margin-bottom: 20px;
 }
 
+.back-btn {
+  background-color: transparent;
+  color: black;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+.back-btn__wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
 .movie-details__title {
   overflow-wrap: break-word;
   text-align: start;
   font-size: 48px;
+  margin-bottom: 20px;
+  
 }
 
 .movie-details__img {
   width: 300px;
   height: auto;
+  margin-right: 32px;
+  border:#6b2c39 solid 8px;
 }
+ .movie-details-info { 
+align-items: center;
+  justify-content: center;
+} 
 
+.movie-details p{
+margin-bottom: 4px;
+line-height: 1.5;
+}
 
 /* Footer */
 
