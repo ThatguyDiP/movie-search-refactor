@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import movie_search_logo from "../assets/movie_search_logo.svg";
 const apiKey = import.meta.env.VITE_OMDB_KEY;
 
 const Nav = ({ setMovies,setAllMovies }) => {
@@ -18,7 +19,7 @@ const Nav = ({ setMovies,setAllMovies }) => {
     <div className="nav__container">
       <img
         className="logo"
-        src="./assets/movie_search_logo.svg"
+        src={movie_search_logo}
         alt="Movie search logo"
       />
       <div className="search__group">
