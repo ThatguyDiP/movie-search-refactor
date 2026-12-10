@@ -4,6 +4,17 @@ const MovieDetails = () => {
   const { imdbID } = useParams();
   const navigate = useNavigate();
   const [movie, setMovie] = useState(null);
+useEffect(() => {
+  function handleKey(event) {
+    if (event.key === "Backspace") {
+      navigate(-1);
+    }
+  }
+document.addEventListener("keydown", handleKey);
+return () => {
+  document.removeEventListener("keydown", handleKey);
+};
+}, []);
   useEffect(() => {
     fetch(
       `https://www.omdbapi.com/?i=${imdbID}&apikey=${import.meta.env.VITE_OMDB_KEY}`,
@@ -15,8 +26,10 @@ const MovieDetails = () => {
   }, [imdbID]);
   if (!movie) {
     return (
-      <div className="loading-bar">
-        <div className="loading-bar__fill"></div>
+      <div className="results">
+        <div className="loading-bar">
+  <div className="loading-bar__fill"></div>
+</div>
       </div>
     );
   }

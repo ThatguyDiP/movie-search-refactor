@@ -1,7 +1,7 @@
 import MovieCard from "../components/MovieCard";
+import SkeletonCard from "../components/SkeletonCard";
 
-const Home = ({ movies, setMovies, allMovies }) => {
-
+const Home = ({ movies, setMovies, allMovies, loading, searched }) => {
   function sortMovies(event) {
     const sortValue = event.target.value;
 
@@ -22,25 +22,22 @@ const Home = ({ movies, setMovies, allMovies }) => {
       setMovies(sortedMovies);
     } else if (sortValue === "OLDEST") {
       const sortedMovies = [...movies].sort(
-        (a, b) => Number(a.Year.slice(0, 4)) - Number(b.Year.slice(0, 4))
-      );   
-      setMovies(sortedMovies);  
+        (a, b) => Number(a.Year.slice(0, 4)) - Number(b.Year.slice(0, 4)),
+      );
+      setMovies(sortedMovies);
     }
-
-  
   }
   function filterMovies(event) {
     const filterValue = event.target.value;
     if (filterValue === "series") {
       const filteredMovies = allMovies.filter((m) => m.Type === "series");
       setMovies(filteredMovies);
-    }else if (filterValue === "movie") {
+    } else if (filterValue === "movie") {
       const filteredMovies = allMovies.filter((m) => m.Type === "movie");
       setMovies(filteredMovies);
     } else if (filterValue === "ALL") {
       setMovies(allMovies);
     }
-  
   }
 
   return (
@@ -64,11 +61,18 @@ const Home = ({ movies, setMovies, allMovies }) => {
           <option value="series">Series</option>
         </select>
       </div>
-      <div className="results">
-        {movies.map((movie) => (
-          <MovieCard key={movie.imdbID} movie={movie} />
-        ))}
-      </div>
+      <>
+        {searched && !loading && movies.length === 0 && (
+          <p className="no-results">No movies found</p>
+        )}
+        <div className="results">
+          {loading
+            ? [1, 2, 3, 4, 5, 6].map((n) => <SkeletonCard key={n} />)
+            : (movies || []).map((movie) => (
+                <MovieCard key={movie.imdbID} movie={movie} />
+              ))}
+        </div>
+      </>
     </main>
   );
 };
