@@ -120,7 +120,10 @@ body {
   background-color: #fcfaf7c0;
 }
 
-.movie-card a { color: inherit; text-decoration: none; }
+.movie-card a {
+  color: inherit;
+  text-decoration: none;
+}
 
 .movie__img {
   width: 100%;
@@ -148,6 +151,16 @@ body {
   /* centers it horizontally within .results */
 }
 
+.no-image {
+  width: 100%;
+  height: 300px;
+  background-color: #ddd;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
 @keyframes loading-slide {
   0% {
     transform: translateX(-100%);
@@ -167,8 +180,8 @@ body {
 
 /*  Movie Details  */
 
-.movie-details{
-  
+.movie-details {
+
   display: flex;
   max-width: 1200px;
   margin: 20px auto;
@@ -189,6 +202,7 @@ body {
   margin-bottom: 20px;
   font-size: 24px;
 }
+
 .back-btn__wrapper {
   display: flex;
   justify-content: center;
@@ -200,23 +214,24 @@ body {
   text-align: start;
   font-size: 48px;
   margin-bottom: 20px;
-  
+
 }
 
 .movie-details__img {
   width: 300px;
   height: auto;
   margin-right: 32px;
-  border:#6b2c39 solid 8px;
+  border: #6b2c39 solid 8px;
 }
- .movie-details-info { 
-align-items: center;
-  justify-content: center;
-} 
 
-.movie-details p{
-margin-bottom: 4px;
-line-height: 1.5;
+.movie-details-info {
+  align-items: center;
+  justify-content: center;
+}
+
+.movie-details p {
+  margin-bottom: 4px;
+  line-height: 1.5;
 }
 
 /* Skeleton Cards */
@@ -226,6 +241,7 @@ line-height: 1.5;
   height: 300px;
   background-color: #ddd;
 }
+
 .skeleton__title,
 .skeleton__year {
   height: 20px;
