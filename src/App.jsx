@@ -23,7 +23,7 @@ function App() {
         setAllMovies(data.Search);
       });
   }, []);
-  
+
   return (
     <>
       <Routes>
@@ -31,9 +31,10 @@ function App() {
           path="/"
           element={
             <>
-             <Nav setMovies={setMovies} setAllMovies={setAllMovies} setLoading={setLoading} setSearched={setSearched} />
-            <Home movies={movies} setMovies={setMovies} allMovies={allMovies} loading={loading} searched={searched} />
-          </>}
+              <Nav setMovies={setMovies} setAllMovies={setAllMovies} setLoading={setLoading} setSearched={setSearched} />
+              <Home movies={movies} setMovies={setMovies} allMovies={allMovies} loading={loading} searched={searched} />
+
+            </>}
         />
         <Route path="/movie/:imdbID" element={<MovieDetails />} />
       </Routes>
